@@ -1,0 +1,64 @@
+To solve this problem, we will use the `collections.Counter` class for efficient counting and the `re` (regular expression) module to handle the removal of punctuation and whitespace.
+
+Here is the complete function along with a test case.
+
+```python
+import re
+from collections import Counter
+
+def get_n_most_common_words(filepath, n):
+    """
+    Reads a text file and returns the n most common words.
+    Ignores case and punctuation.
+    """
+    try:
+        with open(filepath, 'r', encoding='utf-8') as file:
+            # Read the entire file content
+            text = file.read().lower()
+            
+            # Use regex to find all alphanumeric sequences (words)
+            # \w+ matches one or more Unicode word characters (letters/numbers)
+            # This automatically ignores punctuation and whitespace
+            words = re.findall(r'\w+', text)
+            
+            # Use Counter to count occurrences
+            word_counts = Counter(words)
+            
+            # Return the n most common elements
+            return word_counts.most_common(n)
+            
+    except FileNotFoundError:
+        return "Error: The file was not found."
+    except Exception as e:
+        return f"An error occurred: {e}"
+
+# --- Test Code ---
+
+# Let's create a dummy file for demonstration
+filename = "sample_text.txt"
+with open(filename, "w") as f:
+    f.write("Hello world! Hello again. Hello, hello, hello... World, world, world!")
+
+# Execute the function
+top_words = get_n_most_common_words(filename, 3)
+
+print("Top 3 most common words:")
+print(top_words)
+
+# Cleanup the test file
+import os
+os.remove(filename)
+```
+
+### How it works:
+
+1.  **`file.read().lower()`**: We read the entire file into a single string and convert it to lowercase immediately. This ensures that "Apple", "apple", and "APPLE" are all treated as the same word.
+2.  **`re.findall(r'\w+', text)`**: This is the most important part. 
+    *   The regular expression `\w+` looks for sequences of "word characters" (letters, numbers, and underscores). 
+    *   Because it only looks for these characters, it effectively treats punctuation (like `!`, `.`, `,`, `?`) as separators, effectively discarding them.
+3.  **`Counter(words)`**: This creates a dictionary-like object that maps every unique word to the number of times it appeared in the list.
+4.  **`word_counts.most_common(n)`**: This is a highly optimized method built into Python that returns a list of tuples containing the `(word, count)` for the top `n` items.
+
+### Complexity:
+*   **Time Complexity**: $O(W)$, where $W$ is the number of words in the file (we iterate through the text to find words and then iterate through the words to count them).
+*   **Space Complexity**: $O(U)$, where $U$ is the number of unique words stored in the Counter.

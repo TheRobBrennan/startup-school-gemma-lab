@@ -33,7 +33,20 @@ Three frames at 34, 35, and 36 seconds, graded by eye against the picture, one r
 
 An earlier attempt at 29 to 31 seconds landed on a keyboard screen of the promo, and e4b correctly answered N/A for every field.
 
+## Thinking off
+`THINK=false` reruns the same frames with thinking off and writes to `results-nothink/`.
+
+| Field | e4b | 26b |
+|---|---|---|
+| Teams, score, period, clock | 11 of 12, one "O vs CAR" | 12 of 12 |
+| Zone | 1 of 3 | 3 of 3 |
+| Skater counts | 0 of 3 | 0 of 3 |
+| Generated tokens per frame | 46 to 49 | 48 to 60 |
+
+- 26b went from 1.5 to 8 minutes per frame to about a second, and kept the score bug and zone.
+- Player counts got worse. With no thinking both models invent 4v4 or 5v5 instead of counting. Thinking was what let 26b count (2 of 3 before).
+- For a fast pass on score, period, clock, and zone use 26b with thinking off, for player counts turn thinking on.
+
 ## Next
 - Frames sampled across a whole clip, to see if the clock and score hold up
-- Thinking off, to cut the 26B time per frame
 - 12B and the vision-specific settings

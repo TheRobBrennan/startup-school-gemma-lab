@@ -1,0 +1,7 @@
+Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: offensive
+Skaters: 4-4 (1 goalie)
+Confidence: high
