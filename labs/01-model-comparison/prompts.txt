@@ -1,0 +1,4 @@
+Explain what a mixture-of-experts model is in three sentences for a founder who is not technical.
+Write a Python function that returns the n most common words in a text file, ignoring case and punctuation.
+A hockey team has 3 wins, 2 overtime losses, and 1 regulation loss. How many points do they have at 2 points per win and 1 per overtime loss? Show the steps.
+Summarize the tradeoff between running a model locally and calling a hosted API, as four bullets.

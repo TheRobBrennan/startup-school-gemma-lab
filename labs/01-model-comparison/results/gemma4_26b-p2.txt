@@ -1,0 +1,67 @@
+To solve this problem efficiently, the best approach is to use the `collections.Counter` class for counting and the `re` (regular expression) module to handle the removal of punctuation.
+
+Here is the complete function:
+
+```python
+import re
+from collections import Counter
+
+def get_most_common_words(file_path, n):
+    """
+    Returns the n most common words in a text file, 
+    ignoring case and punctuation.
+    """
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            # Read the entire file and convert to lowercase
+            text = file.read().lower()
+            
+            # Use regex to find all words (sequences of alphanumeric characters)
+            # This effectively ignores punctuation
+            words = re.findall(r'\b\w+\b', text)
+            
+            # Use Counter to count occurrences and return the n most common
+            return Counter(words).most_common(n)
+            
+    except FileNotFoundError:
+        return "Error: The file was not found."
+    except Exception as e:
+        return f"An error occurred: {e}"
+
+# --- Example Usage ---
+# Let's assume you have a file named 'sample.txt'
+# To test this, create a dummy file first:
+with open('sample.txt', 'w') as f:
+    f.write("Hello world! Hello again. World, world, world... Hello?")
+
+print(get_most_common_words('sample.txt', 3))
+```
+
+### How it works:
+
+1.  **`file.read().lower()`**: We read the entire content of the file and immediately convert it to lowercase. This ensures that "Apple", "apple", and "APPLE" are all treated as the same word.
+2.  **`re.findall(r'\b\w+\b', text)`**: 
+    *   The `re` module is a powerful tool for pattern matching.
+    *   `\w+` matches one or more "word characters" (letters, numbers, and underscores).
+    *   `\b` represents a word boundary.
+    *   By using this pattern, we extract only the words themselves, effectively stripping out spaces, commas, periods, exclamation marks, and other punctuation.
+3.  **`Counter(words)`**: This creates a dictionary-like object that maps each word to the number of times it appears in the list.
+4.  **`.most_common(n)`**: This is a built-in method of `Counter` that returns a list of the `n` most frequent elements and their counts, sorted from highest to lowest. It returns a list of tuples, e.g., `[('world', 4), ('hello', 3)]`.
+5.  **Error Handling**: I included a `try-except` block to handle scenarios where the file might not exist or there is an issue reading the file.
+
+### Complexity:
+*   **Time Complexity**: $O(W)$, where $W$ is the number of words in the file. We iterate through the text once to find words and once to count them.
+*   **Space Complexity**: $O(U)$, where $U$ is the number of *unique* words in the file, as they are stored in the `Counter` dictionary.
+
+### Pro-Tip for Very Large Files:
+If you are working with a file that is several gigabytes in size (too large to fit in RAM), you should modify the function to read the file **line by line** instead of using `.read()`:
+
+```python
+def get_most_common_words_large_file(file_path, n):
+    word_counts = Counter()
+    with open(file_path, 'r', encoding='utf-8') as file:
+        for line in file:
+            words = re.findall(r'\b\w+\b', line.lower())
+            word_counts.update(words)
+    return word_counts.most_common(n)
+```

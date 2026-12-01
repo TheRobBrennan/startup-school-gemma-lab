@@ -1,0 +1,57 @@
+To solve this problem, the most efficient approach is to use the `collections.Counter` class for counting and the `re` (regular expression) module to handle punctuation and word extraction.
+
+Here is the complete solution:
+
+```python
+import re
+from collections import Counter
+
+def get_most_common_words(filepath, n=10):
+    """
+    Returns the n most common words in a text file, 
+    ignoring case and punctuation.
+    """
+    try:
+        with open(filepath, 'r', encoding='utf-8') as file:
+            # Read the content and convert to lowercase
+            text = file.read().lower()
+            
+            # Use regex to find all words (alphanumeric sequences)
+            # This automatically ignores punctuation like periods, commas, etc.
+            words = re.findall(r'\b\w+\b', text)
+            
+            # Count the occurrences of each word
+            word_counts = Counter(words)
+            
+            # Return the n most common as a list of tuples (word, count)
+            return word_counts.most_common(n)
+            
+    except FileNotFoundError:
+        return "File not found. Please check the path."
+    except Exception as e:
+        return f"An error occurred: {e}"
+
+# --- Example Usage ---
+# Let's assume you have a file named 'sample.txt'
+# result = get_most_common_words('sample.txt', 5)
+# print(result)
+```
+
+### How it works:
+1.  **`open(filepath, 'r', encoding='utf-8')`**: We open the file using UTF-8 encoding to ensure it can handle symbols and different languages correctly.
+2.  **`.lower()`**: This handles the "ignore case" requirement. It converts "Apple", "APPLE", and "apple" into the same string.
+3.  **`re.findall(r'\b\w+\b', text)`**: 
+    *   `\w+` finds sequences of alphanumeric characters (letters, numbers, underscores).
+    *   `\b` represents word boundaries.
+    *   This effectively strips out punctuation (like `!`, `.`, `?`) because those characters are not included in the `\w` set.
+4.  **`Counter(words)`**: This creates a dictionary-like object where the keys are the words and the values are the number of times they appear.
+5.  **`.most_common(n)`**: This is a built-in method of `Counter` that sorts the dictionary by frequency and returns the top $n$ items as a list of tuples (e.g., `[('the', 15), ('and', 12)]`).
+
+### Requirements:
+This solution uses standard Python libraries, so you do not need to install anything extra via `pip`.
+
+### Example Output:
+If your text file contains: *"The cat sat on the mat. The mat was red!"* and you call `get_most_common_words(file, 2)`, the result will be:
+```python
+[('the', 2), ('mat', 2)]
+```
