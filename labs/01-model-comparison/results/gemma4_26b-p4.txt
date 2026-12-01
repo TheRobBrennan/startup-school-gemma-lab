@@ -1,0 +1,4 @@
+* **Data Privacy & Control:** Local models offer total data sovereignty and version stability, whereas APIs require sending data to third parties and are subject to unexpected model updates or "drift" by the provider.
+* **Cost Structure:** Local hosting requires high upfront capital expenditure (CapEx) for hardware, while APIs follow a pay-as-you-go operational expenditure (OpEx) model that can become expensive at high volumes.
+* **Scalability & Complexity:** APIs provide "plug-and-play" access with near-infinite scalability, whereas local deployment requires significant technical expertise to manage, maintain, and scale hardware.
+* **Performance & Capability:** APIs grant access to massive, state-of-the-art models that exceed consumer-grade hardware, while local performance is strictly limited by your available GPU and memory resources.

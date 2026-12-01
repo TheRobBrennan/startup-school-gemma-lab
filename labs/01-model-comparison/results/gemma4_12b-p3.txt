@@ -1,0 +1,12 @@
+To find the total number of points, follow these steps:
+
+**1. Calculate points from wins:**
+3 wins × 2 points per win = **6 points**
+
+**2. Calculate points from overtime losses:**
+2 overtime losses × 1 point per overtime loss = **2 points**
+
+**3. Calculate total points:**
+6 (from wins) + 2 (from overtime losses) = **8 points**
+
+**Total:** The team has **8 points**.

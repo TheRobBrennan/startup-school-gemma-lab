@@ -1,0 +1,22 @@
+This calculation uses the provided point values for each game result.
+
+### 1. Calculate Points from Wins
+*   **Wins:** 3
+*   **Points per Win:** 2
+*   **Calculation:** $3 \text{ wins} \times 2 \text{ points/win} = 6 \text{ points}$
+
+### 2. Calculate Points from Overtime Losses
+*   **Overtime Losses:** 2
+*   **Points per Overtime Loss:** 1
+*   **Calculation:** $2 \text{ OTL} \times 1 \text{ point/OTL} = 2 \text{ points}$
+
+### 3. Calculate Points from Regulation Losses
+*   **Regulation Losses:** 1
+*   **Points per Regulation Loss:** 0 (Unless otherwise specified, regulation losses typically yield 0 points.)
+*   **Calculation:** $1 \text{ loss} \times 0 \text{ points/loss} = 0 \text{ points}$
+
+### 4. Total Points
+*   **Add the points together:**
+    $6 \text{ points} + 2 \text{ points} + 0 \text{ points} = 8 \text{ points}$
+
+The team has a total of **8 points**.

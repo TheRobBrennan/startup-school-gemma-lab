@@ -1,0 +1,5 @@
+Instead of one massive, "all-purpose" model, a Mixture-of-Experts (MoE) approach treats the AI as a team of specialized sub-models. 
+
+When a user submits a prompt, a "router" identifies the best experts for that specific task and activates only the necessary parts of the system. 
+
+This allows the AI to deliver high-level intelligence while significantly reducing the computing power and cost required to generate each response.

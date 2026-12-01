@@ -1,0 +1,131 @@
+This is a common natural language processing (NLP) task. The most efficient and Pythonic way to solve this is by using the `collections.Counter` class, along with regular expressions for cleaning the text.
+
+Here is the complete solution:
+
+```python
+import re
+from collections import Counter
+from typing import List, Tuple
+
+def get_n_most_common_words(file_path: str, n: int) -> List[Tuple[str, int]]:
+    """
+    Reads a text file, counts the frequency of all words, and returns the 
+    n most common words, ignoring case and punctuation.
+
+    Args:
+        file_path: The path to the text file.
+        n: The number of top words to return.
+
+    Returns:
+        A list of tuples, where each tuple is (word, count), 
+        sorted by count descending. Returns an empty list if the file 
+        is not found or empty.
+    """
+    
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            text = file.read()
+    except FileNotFoundError:
+        print(f"Error: The file at '{file_path}' was not found.")
+        return []
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+        return []
+
+    # 1. Normalize (Convert to lowercase)
+    text = text.lower()
+
+    # 2. Clean (Remove punctuation and non-alphanumeric characters)
+    # This pattern keeps only letters (a-z) and spaces.
+    cleaned_text = re.sub(r'[^\w\s]', '', text)
+
+    # 3. Tokenize (Split into individual words)
+    # Using split() naturally handles multiple spaces.
+    words = cleaned_text.split()
+    
+    # Edge case: If the file was empty or contained only punctuation
+    if not words:
+        return []
+
+    # 4. Count Frequencies
+    word_counts = Counter(words)
+
+    # 5. Get the N most common
+    return word_counts.most_common(n)
+
+# =================================================================
+# EXAMPLE USAGE AND SETUP
+# =================================================================
+
+# 1. Create a dummy file for testing
+TEST_FILE_NAME = "sample_text.txt"
+sample_content = """
+The quick brown fox jumps over the lazy dog. The dog was very lazy. 
+Foxes are quick! Quick, quick, the fox is back.
+"""
+
+with open(TEST_FILE_NAME, 'w', encoding='utf-8') as f:
+    f.write(sample_content)
+print(f"--- Successfully created '{TEST_FILE_NAME}' for testing ---\n")
+
+
+# --- TEST CASE 1: Get the top 5 words ---
+N_WORDS = 5
+top_words = get_n_most_common_words(TEST_FILE_NAME, N_WORDS)
+
+print(f"--- TOP {N_WORDS} MOST COMMON WORDS ---")
+if top_words:
+    for word, count in top_words:
+        print(f"'{word}': {count}")
+else:
+    print("No words found.")
+
+
+print("\n" + "="*40 + "\n")
+
+
+# --- TEST CASE 2: Test edge case (Not Found) ---
+NON_EXISTENT_FILE = "does_not_exist.txt"
+print(f"--- TESTING FILE NOT FOUND ({NON_EXISTENT_FILE}) ---")
+error_result = get_n_most_common_words(NON_EXISTENT_FILE, 3)
+print(f"Function returned: {error_result}")
+
+
+# --- TEST CASE 3: Get a small number of words (e.g., 1) ---
+N_WORDS_2 = 1
+top_word_single = get_n_most_common_words(TEST_FILE_NAME, N_WORDS_2)
+print(f"\n--- TOP {N_WORDS_2} MOST COMMON WORD ---")
+if top_word_single:
+    for word, count in top_word_single:
+        print(f"'{word}': {count}")
+```
+
+### Explanation of the Code
+
+1.  **Import Libraries:**
+    *   `re`: The regular expression module, used for advanced string cleaning (removing punctuation).
+    *   `collections.Counter`: A specialized dictionary subclass designed for counting hashable objects. It makes the word counting process a single, clean line.
+    *   `typing`: Used for type hinting (improves readability and maintainability).
+
+2.  **File Handling (`try...except`):**
+    *   The code uses `with open(...)` which is the safest way to handle files, ensuring the file is automatically closed even if errors occur.
+    *   It includes `try...except FileNotFoundError` to gracefully handle cases where the provided file path is invalid.
+
+3.  **Normalization (`.lower()`):**
+    *   `text = text.lower()`: Converts all text to lowercase. This is crucial because "The" and "the" should be counted as the same word.
+
+4.  **Cleaning (`re.sub`):**
+    *   `cleaned_text = re.sub(r'[^\w\s]', '', text)`: This is the key cleaning step.
+        *   `r'[^\w\s]'` is a regular expression pattern.
+        *   `[^...]` means "any character NOT in this set."
+        *   `\w` matches any word character (letters, numbers, and underscore).
+        *   `\s` matches any whitespace character.
+        *   Therefore, `[^\w\s]` matches anything that is **not** a word character or whitespace (i.e., it matches punctuation like `.,!?`).
+        *   `re.sub(..., '', text)` replaces these matched punctuation characters with an empty string `''`.
+
+5.  **Tokenization (`.split()`):**
+    *   `words = cleaned_text.split()`: Splits the cleaned string by any whitespace, giving us a list of clean words (tokens).
+
+6.  **Counting and Selection:**
+    *   `word_counts = Counter(words)`: This takes the list of words and instantly generates a count dictionary (e.g., `{'the': 3, 'quick': 3, 'fox': 3, ...}`).
+    *   `word_counts.most_common(n)`: This powerful `Counter` method returns a list of tuples `[(word, count), ...]` containing the $N$ elements that have the highest counts, automatically sorted.

@@ -1,0 +1,13 @@
+model	prompt	load_s	prompt_tok	gen_tok	tok_per_s	loaded_mem
+gemma4:e4b	p1	6.37	37	274	25.9	3.9GB
+gemma4:e4b	p2	0.01	37	1653	26	3.9GB
+gemma4:e4b	p3	0	58	635	26.5	3.9GB
+gemma4:e4b	p4	0	35	850	25.2	3.9GB
+gemma4:12b	p1	6.18	37	741	10.6	1.2GB
+gemma4:12b	p2	0.01	37	1291	9.8	1.2GB
+gemma4:12b	p3	0	58	346	9.9	1.2GB
+gemma4:12b	p4	0	35	948	9.4	1.2GB
+gemma4:26b	p1	10.62	37	664	26.3	16GB
+gemma4:26b	p2	0	37	1759	28.2	16GB
+gemma4:26b	p3	0	58	441	35.8	16GB
+gemma4:26b	p4	0	35	913	26.4	16GB

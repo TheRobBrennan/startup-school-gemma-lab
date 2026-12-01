@@ -1,0 +1,16 @@
+To find the total number of points, we calculate the points earned for each type of result and then add them together.
+
+**1. Identify the points per result:**
+*   **Win:** 2 points
+*   **Overtime Loss:** 1 point
+*   **Regulation Loss:** 0 points
+
+**2. Calculate the points for each category:**
+*   **Wins:** 3 wins × 2 points = **6 points**
+*   **Overtime Losses:** 2 overtime losses × 1 point = **2 points**
+*   **Regulation Losses:** 1 regulation loss × 0 points = **0 points**
+
+**3. Add the totals together:**
+6 (from wins) + 2 (from overtime losses) + 0 (from regulation losses) = **8 points**
+
+**Total Points: 8**
