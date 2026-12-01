@@ -1,0 +1,7 @@
+model	seconds	gen_tok	tok_per_s
+gemma4:e4b	34	48	40
+gemma4:26b	34	48	47.8
+gemma4:e4b	35	46	34.9
+gemma4:26b	35	60	46.3
+gemma4:e4b	36	49	33.2
+gemma4:26b	36	52	39.4

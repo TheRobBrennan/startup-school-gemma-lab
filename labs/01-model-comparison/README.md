@@ -32,6 +32,17 @@ Prompts: p1 explain mixture-of-experts, p2 Python top-n words, p3 hockey points 
 - Reported memory for 12b (1.2 GB) is not its real footprint. The llama.cpp runner memory-maps the weights, so treat that column as unreliable for it.
 - Generated token counts include thinking, so they vary between runs of the same prompt. Compare tokens per second, not answer length.
 
+## Thinking off
+`THINK=false` reruns e4b and 26b with thinking off and writes to `results-nothink/`.
+
+| Model | Tokens per second | Generated tokens (p1-p4) |
+|---|---|---|
+| gemma4:e4b | 30 to 42 | 110, 1270, 299, 286 |
+| gemma4:26b | 38 to 48 | 86, 709, 236, 200 |
+
+- 26b generates about a quarter of the tokens it did with thinking on (664, 1759, 441, 913), so answers arrive in seconds.
+- Both still got the hockey arithmetic right, 8 points.
+- Reported memory dropped for e4b (1.8 GB against 3.9 GB), which again points at memory mapping, so do not read it as a footprint.
+
 ## Next
-- Same prompts with thinking off
 - Ollama against LM Studio and Unsloth Studio

@@ -1,0 +1,116 @@
+```python
+import re
+from collections import Counter
+
+def get_most_common_words(filepath, n):
+    """
+    Reads a text file, counts the frequency of the most common words, 
+    ignoring case and punctuation, and returns the n most common words.
+
+    Args:
+        filepath (str): The path to the text file.
+        n (int): The number of most common words to return.
+
+    Returns:
+        list: A list of tuples, where each tuple is (word, count), 
+              representing the n most common words. Returns an empty list 
+              if the file cannot be read or is empty.
+    """
+    try:
+        with open(filepath, 'r', encoding='utf-8') as file:
+            text = file.read()
+    except FileNotFoundError:
+        print(f"Error: The file '{filepath}' was not found.")
+        return []
+    except Exception as e:
+        print(f"An error occurred while reading the file: {e}")
+        return []
+
+    # 1. Lowercasing: Convert all text to lowercase
+    text_lower = text.lower()
+
+    # 2. Removing punctuation and tokenizing:
+    # We use regex to find all sequences of one or more letters (a-z).
+    # This effectively removes all punctuation and numbers, leaving only words.
+    words = re.findall(r'\b[a-z]+\b', text_lower)
+    
+    # Handle the case where no words were found
+    if not words:
+        return []
+
+    # 3. Counting: Use collections.Counter to count word frequencies
+    word_counts = Counter(words)
+
+    # 4. Getting the top N: Use the most_common method of Counter
+    most_common = word_counts.most_common(n)
+
+    return most_common
+
+# --- Example Usage ---
+
+# 1. Create a dummy text file for testing
+file_content = """
+The quick brown fox jumps over the lazy dog. 
+The dog was very lazy, but the fox was quick!
+Python is fun, and python programming is efficient.
+This file contains some punctuation marks... like ?, !, and .
+Words words words.
+"""
+file_path = "sample_text.txt"
+try:
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(file_content)
+    print(f"--- Test file '{file_path}' created successfully. ---\n")
+except IOError:
+    print("Could not create the sample file.")
+
+# 2. Test Case 1: Get the top 5 most common words
+N = 5
+top_words = get_most_common_words(file_path, N)
+
+if top_words:
+    print(f"--- The {N} Most Common Words in the file are (Word, Count): ---")
+    for word, count in top_words:
+        print(f"'{word}': {count}")
+else:
+    print("Could not determine the most common words.")
+
+print("-" * 30)
+
+# 3. Test Case 2: Get a smaller number (Top 2)
+N = 2
+top_words_2 = get_most_common_words(file_path, N)
+if top_words_2:
+    print(f"--- The Top {N} Most Common Words: ---")
+    for word, count in top_words_2:
+        print(f"'{word}': {count}")
+
+# 4. Test Case 3: Non-existent file
+print("\n" + "-" * 30)
+get_most_common_words("non_existent_file.txt", 3)
+```
+
+### Explanation
+
+1.  **Import Libraries**:
+    *   `re`: The regular expression module, used for powerful pattern matching (specifically to clean the text).
+    *   `collections.Counter`: A specialized dictionary subclass designed for counting hashable objects (perfect for counting words).
+
+2.  **File Handling (`try...except`)**:
+    *   The function safely opens the file using `with open(...)`, ensuring the file is closed automatically even if errors occur.
+    *   It includes `try...except` blocks to handle `FileNotFoundError` and other potential I/O errors gracefully.
+
+3.  **Cleaning and Normalization**:
+    *   `text.lower()`: Converts the entire text to lowercase. This ensures that "The" and "the" are counted as the same word.
+    *   `re.findall(r'\b[a-z]+\b', text_lower)`: This is the core cleaning step:
+        *   `r''`: Denotes a raw string (good practice for regex).
+        *   `\b`: Matches a word boundary (ensuring we only capture whole words).
+        *   `[a-z]+`: Matches one or more characters that are lowercase letters (a through z).
+        *   By using this pattern, punctuation (like `?`, `.`, `,`) and numbers are automatically ignored.
+    *   The result is a list of clean, lowercase words (`words`).
+
+4.  **Counting**:
+    *   `word_counts = Counter(words)`: The `Counter` object takes the list of words and instantly tallies how many times each unique word appears.
+
+5.  **Returning Results**:
+    *   `word_counts.most_common(n)`: This built-in `Counter` method is incredibly useful. It returns a list containing the `n` best (highest count) items, ordered from most common to least common. The format of each item is a tuple: `(word, count)`.

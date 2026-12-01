@@ -1,0 +1,7 @@
+Teams: OTT-CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:41
+Zone: Offensive zone
+Skaters: OTT: 1 goalie, 4 skaters; CAR: 1 goalie, 4 skaters
+Confidence: high

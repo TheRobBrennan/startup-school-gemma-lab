@@ -1,0 +1,19 @@
+To find the total points, we need to multiply the number of results in each category by the points assigned to that category and then add them together.
+
+**Step 1: Calculate points from wins**
+The team has 3 wins, and each win is worth 2 points.
+$$3 \text{ wins} \times 2 \text{ points/win} = 6 \text{ points}$$
+
+**Step 2: Calculate points from overtime losses**
+The team has 2 overtime losses, and each is worth 1 point.
+$$2 \text{ overtime losses} \times 1 \text{ point/loss} = 2 \text{ points}$$
+
+**Step 3: Calculate points from regulation losses**
+Regulation losses are worth 0 points.
+$$1 \text{ regulation loss} \times 0 \text{ points/loss} = 0 \text{ points}$$
+
+**Step 4: Calculate the total points**
+Add the points from all categories together:
+$$6 + 2 + 0 = 8 \text{ points}$$
+
+**Total Points: 8**
