@@ -1,0 +1,49 @@
+=== gemma4:e4b @ 34s
+Teams: OTT and CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: Center Ice
+Skaters: 3, 2, 1
+Confidence: medium
+=== gemma4:26b @ 34s
+Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: Offensive
+Skaters: OTT: 2 skaters, 1 goalie; CAR: 1 skater, 0 goalies
+Confidence: high
+=== gemma4:e4b @ 35s
+Teams: OTT vs CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:41
+Zone: Center Ice
+Skaters: 3 per team, goalies counted separately
+Confidence: medium
+=== gemma4:26b @ 35s
+Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:41
+Zone: Offensive
+Skaters: OTT 0G, 1S; CAR 1G, 2S
+Confidence: high
+=== gemma4:e4b @ 36s
+Teams: OTT and CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:40
+Zone: Center
+Skaters: 3, 2, 0
+Confidence: medium
+=== gemma4:26b @ 36s
+Teams: OTT, CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:40
+Zone: offensive
+Skaters: OTT: 3, CAR: 2, Goalies: 1
+Confidence: high
+Saved /Users/rob/repos/startup-school-gemma-lab/labs/02-hockey-frames/results/results.tsv
