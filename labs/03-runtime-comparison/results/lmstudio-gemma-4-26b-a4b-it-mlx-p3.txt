@@ -1,0 +1,18 @@
+To find the total number of points, follow these steps:
+
+**Step 1: Calculate points from wins**
+The team has 3 wins, and each win is worth 2 points.
+$3 \text{ wins} \times 2 \text{ points/win} = 6 \text{ points}$
+
+**Step 2: Calculate points from overtime losses**
+The team has 2 overtime losses, and each is worth 1 point.
+$2 \text{ overtime losses} \times 1 \text{ point/loss} = 2 \text{ points}$
+
+**Step 3: Calculate points from regulation losses**
+Regulation losses are worth 0 points.
+$1 \text{ loss} \times 0 \text{ points} = 0 \text{ points}$
+
+**Step 4: Add the totals together**
+$6 \text{ (wins)} + 2 \text{ (overtime losses)} + 0 \text{ (regulation loss)} = 8 \text{ points}$
+
+**Total Points: 8**

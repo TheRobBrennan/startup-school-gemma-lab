@@ -1,0 +1,36 @@
+To solve this problem efficiently, we can use the `collections.Counter` class, which is specifically designed for counting occurrences of elements. We will also use the `re` (regular expression) module to handle punctuation and whitespace cleaning.
+
+Here is the complete solution:
+
+```python
+import re
+from collections import Counter
+
+def get_n_most_common_words(filepath, n):
+    """
+    Returns the n most common words in a text file, 
+    ignoring case and punctuation.
+    """
+    try:
+        with open(filepath, 'r', encoding='utf-8') as file:
+            # Read the entire content of the file
+            text = file.read().lower()
+            
+            # Use regex to find all sequences of alphanumeric characters.
+            # This effectively removes punctuation and splits by whitespace.
+            words = re.findall(r'\b\w+\b', text)
+            
+            # Count the occurrences of each word
+            word_counts = Counter(words)
+            
+            # Return the n most common elements
+            return word_counts.most_common(n)
+            
+    except FileNotFoundError:
+        return "Error: The file was not found."
+    except Exception as e:
+        return f"An error occurred: {e}"
+
+# --- Example Usage ---
+if __name__ de-indent:
+    # Create

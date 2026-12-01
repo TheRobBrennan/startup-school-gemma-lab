@@ -1,0 +1,33 @@
+```python
+import re
+from collections import Counter
+
+def get_n_most_common_words(filepath, n):
+    """
+    Reads a text file, counts the frequency of each word (ignoring case and punctuation),
+    and returns the n most common words.
+
+    Args:
+        filepath (str): The path to the text file.
+        n (int): The number of most common words to return.
+
+    Returns:
+        list: A list of tuples, where each tuple is (word, count), 
+              representing the n most common words. Returns an empty list if 
+              the file is not found or no words are present.
+
+    Raises:
+        FileNotFoundError: If the specified filepath does not exist.
+    """
+    try:
+        with open(filepath, 'r', encoding='utf-8') as file:
+            text = file.read()
+    except FileNotFoundError:
+        print(f"Error: The file at '{filepath}' was not found.")
+        return []
+
+    # 1. Clean the text: Convert to lowercase and remove punctuation/non-alphanumeric characters
+    # We replace anything that is NOT a letter or a space with a space, then split.
+    # This handles punctuation marks attached to words (e.g., "hello." -> "hello")
+    text = text.lower()
+    # Use regex
