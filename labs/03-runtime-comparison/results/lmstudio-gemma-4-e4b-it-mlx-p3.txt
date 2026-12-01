@@ -1,0 +1,21 @@
+Here's how to calculate the total points:
+
+**1. Determine the point value for each outcome:**
+
+* **Win (W):** 2 points
+* **Overtime Loss (OTL):** 1 point
+* **Regulation Loss (L):** 0 points (Since the problem only specifies points for wins and overtime losses)
+
+**2. Calculate points from each outcome:**
+
+* **Wins:** 3 wins $\times$ 2 points/win = 6 points
+* **Overtime Losses:** 2 overtime losses $\times$ 1 point/OTL = 2 points
+* **Regulation Losses:** 1 regulation loss $\times$ 0 points/loss = 0 points
+
+**3. Calculate the total points:**
+
+* **Total Points** = (Points from Wins) + (Points from Overtime Losses) + (Points from Regulation Losses)
+* **Total Points** = 6 + 2 + 0
+* **Total Points** = 8
+
+**Answer:** The team has **8 points**.

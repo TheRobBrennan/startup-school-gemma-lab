@@ -1,0 +1,16 @@
+ollama	gemma4:e4b	p1	0.19	282	39.4
+ollama	gemma4:e4b	p2	0.15	300	31.1
+ollama	gemma4:e4b	p3	0.24	300	31.8
+ollama	gemma4:e4b	p4	0.25	300	30.0
+ollama	gemma4:26b	p1	0.26	300	47.7
+ollama	gemma4:26b	p2	0.44	300	41.8
+ollama	gemma4:26b	p3	0.65	300	48.1
+ollama	gemma4:26b	p4	0.41	300	40.1
+lmstudio	gemma-4-e4b-it-mlx	p1	0.27	101	52.6
+lmstudio	gemma-4-e4b-it-mlx	p2	0.19	300	37.0
+lmstudio	gemma-4-e4b-it-mlx	p3	0.38	220	34.3
+lmstudio	gemma-4-e4b-it-mlx	p4	0.31	169	39.0
+lmstudio	gemma-4-26b-a4b-it-mlx	p1	0.28	96	61.3
+lmstudio	gemma-4-26b-a4b-it-mlx	p2	0.24	300	48.6
+lmstudio	gemma-4-26b-a4b-it-mlx	p3	0.61	228	46.3
+lmstudio	gemma-4-26b-a4b-it-mlx	p4	0.4	195	47.3

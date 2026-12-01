@@ -1,0 +1,6 @@
+Here is the tradeoff between running a model locally versus calling a hosted API, summarized in four bullets:
+
+* **Control vs. Convenience:** Local execution offers complete control over the environment, data privacy, and uptime, whereas a hosted API provides immediate accessibility and handles infrastructure management for you.
+* **Cost vs. Overhead:** Running locally requires upfront hardware investment and maintenance overhead, while a hosted API involves per-use operational costs but eliminates local setup burdens.
+* **Latency & Dependency:** Local models offer the lowest possible latency once set up and are independent of external internet connectivity, whereas API calls introduce network latency and create a dependency on the service provider.
+* **Scalability & Resource Limits:** APIs offer easy, scalable access to massive computational power on demand, whereas local execution is strictly limited by the hardware resources available on your machine.

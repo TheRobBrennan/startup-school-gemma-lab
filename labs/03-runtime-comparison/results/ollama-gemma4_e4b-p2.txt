@@ -1,0 +1,33 @@
+Here are a few variations of the Python function, depending on how robust you need the input handling to be (e.g., do you want to handle non-text files gracefully, or just assume a valid text file).
+
+The most standard and efficient solution uses the `collections.Counter`.
+
+### Solution 1: Standard and Efficient (Recommended)
+
+This version uses the `nltk` library for robust punctuation removal and tokenization, which is generally the best practice for NLP tasks.
+
+```python
+import re
+from collections import Counter
+import nltk
+from nltk.corpus import stopwords
+import os
+
+# Try downloading necessary NLTK resources if they aren't present
+try:
+    nltk.data.find('corpora/stopwords')
+except nltk.downloader.DownloadError:
+    print("Downloading NLTK stopwords...")
+    nltk.download('stopwords')
+
+
+def get_n_most_common_words(filepath: str, n: int, stopwords_list: list = None) -> list:
+    """
+    Reads a text file and returns the n most common words, 
+    ignoring case, punctuation, and optionally filtering common stopwords.
+
+    Args:
+        filepath (str): The path to the text file.
+        n (int): The number of top words to return.
+        stopwords_list (list, optional): A list of stopwords to filter out. 
+                                          If None, standard

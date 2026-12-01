@@ -1,0 +1,4 @@
+Here is a summary of the tradeoff between running a model locally and calling a hosted API, structured into four key areas:
+
+*   **Cost Structure:** Local models require significant upfront investment in hardware (GPUs, memory) and maintenance, but the marginal cost of running predictions is near zero. Hosted APIs offer pay-as-you-go utility (predictable operational cost) with no major hardware investment needed, but costs can accumulate rapidly with high usage volume.
+*   **Latency and Dependency:** Local inference offers consistent, deterministic performance and operates entirely offline, making it immune to internet connectivity issues. Conversely, hosted APIs are subject
