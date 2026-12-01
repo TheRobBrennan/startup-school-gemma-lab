@@ -1,0 +1,7 @@
+Teams: OTT and CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:40
+Zone: Center
+Skaters: 3, 2, 0
+Confidence: medium
