@@ -7,6 +7,8 @@ Working space for Google's Startup School: Gemma & Open Models, December 1 to 10
 - [samples](samples/) - code samples
 - [ideas](ideas/README.md) - ideas from the sessions
 
+`npm run repo` opens this repository in the browser.
+
 ## App
 
 ```bash

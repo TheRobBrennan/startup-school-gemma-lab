@@ -19,7 +19,8 @@
     "test": "make test check-web",
     "lint": "make lint",
     "e2e": "make e2e",
-    "deploy": "make deploy"
+    "deploy": "make deploy",
+    "repo": "npm repo"
   },
   "engines": {
     "node": ">=26.13.1 <27",
