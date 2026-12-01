@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.pnpm-store/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+next-env.d.ts
+tsconfig.tsbuildinfo
+playwright-report/
+test-results/
+apps/web/pnpm-lock.yaml
+apps/web/pr-shots/
+screenshots/

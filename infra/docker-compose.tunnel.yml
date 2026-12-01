@@ -1,0 +1,21 @@
+# Public preview through a Cloudflare Tunnel: a production build of web, no published ports
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on:
+      - web
+  web:
+    restart: unless-stopped
+    ports: !reset []
+    build:
+      dockerfile: Dockerfile.prod
+      args:
+        GIT_HASH: ${GIT_HASH:-}
+        BUILD_TIME: ${BUILD_TIME:-}
+        NEXT_PUBLIC_POSTHOG_TOKEN: ${POSTHOG_TOKEN:-}
+    volumes: !reset []
+  api:
+    restart: unless-stopped
+    ports: !reset []

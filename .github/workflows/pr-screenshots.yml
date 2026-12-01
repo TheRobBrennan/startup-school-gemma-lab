@@ -1,0 +1,79 @@
+name: PR Screenshots
+
+# Captures the app at the PR's base and head and writes a before/after table into
+# the PR description. Add the `no-visual-change` label to skip it for a change
+# with no visible effect.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - 'scripts/pr-screenshots/**'
+      - '.github/workflows/pr-screenshots.yml'
+
+concurrency:
+  group: pr-screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # pushes images to the pr-screenshots branch
+  pull-requests: write # edits the PR description
+
+jobs:
+  screenshots:
+    name: Before and after screenshots
+    # Fork PRs get a read-only token, so they cannot publish images.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !contains(github.event.pull_request.labels.*.name, 'no-visual-change')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Capture before and after
+        run: ./scripts/pr-screenshots/run.sh "origin/${{ github.base_ref }}" screenshots
+
+      - name: Keep the images as a build artifact too
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-screenshots
+          path: screenshots/*.png
+          if-no-files-found: ignore
+
+      - name: Publish and put the screenshots in the PR description
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SHOT_SHA="${HEAD_SHA::7}" ./scripts/pr-screenshots/publish.sh "$PR_NUMBER" screenshots > table.md
+
+          {
+            echo '<!-- pr-screenshots:start -->'
+            echo '## Screenshots, before and after'
+            echo
+            echo "Built from \`${{ github.base_ref }}\` and from \`${HEAD_SHA::7}\`. Added automatically; edits inside this block are replaced on the next push."
+            echo
+            cat table.md
+            echo '<!-- pr-screenshots:end -->'
+          } > block.md
+
+          # Replace the block if it is already there, else append, and keep everything else.
+          gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" --jq '.body // ""' > body.md
+          python3 - <<'PY'
+          import re
+          body = open('body.md').read()
+          block = open('block.md').read().rstrip('\n')
+          pattern = re.compile(r'<!-- pr-screenshots:start -->.*?<!-- pr-screenshots:end -->', re.S)
+          body = pattern.sub(lambda m: block, body) if pattern.search(body) else body.rstrip('\n') + '\n\n' + block + '\n'
+          open('body.md', 'w').write(body)
+          PY
+          gh api -X PATCH "repos/${{ github.repository }}/pulls/$PR_NUMBER" -F body=@body.md >/dev/null

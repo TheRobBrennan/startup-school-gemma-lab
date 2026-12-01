@@ -1,0 +1,29 @@
+{
+  "name": "startup-school-gemma-lab",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Startup School Gemma Lab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheRobBrennan/startup-school-gemma-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheRobBrennan/startup-school-gemma-lab/issues"
+  },
+  "scripts": {
+    "start": "make up",
+    "stop": "make down",
+    "build": "make build",
+    "clean": "make clean",
+    "test": "make test check-web",
+    "lint": "make lint",
+    "e2e": "make e2e",
+    "deploy": "make deploy"
+  },
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "pnpm": ">=11"
+  },
+  "packageManager": "pnpm@11.8.0"
+}

@@ -1,0 +1,15 @@
+# Playwright runner for `make e2e`. The image tag must match the pinned
+# @playwright/test version in package.json, so the browsers match the library.
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
+
+# The Playwright image ships yarn, which corepack replaces
+RUN npm install -g --force corepack && corepack enable && corepack prepare pnpm@11.8.0 --activate
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
+RUN pnpm install
+
+COPY . .
+
+CMD ["pnpm", "e2e"]

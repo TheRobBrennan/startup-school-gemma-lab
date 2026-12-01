@@ -1,0 +1,39 @@
+name: Deploy Preview
+
+# Started by Main Branch Merge, or by hand. Does nothing until the DEPLOY_ENABLED
+# variable is "true", so a new project can merge before its VM user exists.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+      url: https://startup-school-gemma-lab.example.com
+    concurrency:
+      group: deploy-preview
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install the deploy key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          install -m 600 /dev/null ~/.ssh/ssgl_oracle_deploy
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/ssgl_oracle_deploy
+      - name: Deploy
+        env:
+          SKIP_ENV_SYNC: "1"
+          VM_IP: ${{ secrets.VM_IP }}
+          POSTHOG_TOKEN: ${{ vars.POSTHOG_TOKEN }}
+        run: ./scripts/deploy/deploy-to-oracle.sh "$VM_IP"
+      - run: ./scripts/ci/verify-sites.sh https://startup-school-gemma-lab.example.com

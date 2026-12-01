@@ -1,0 +1,19 @@
+# Startup School Gemma Lab
+
+Working space for Google's Startup School: Gemma & Open Models, December 1 to 10, 2026. [Event page](https://cloudonair.withgoogle.com/events/startup-school-q4-2026)
+
+- [sessions](sessions/) - one file per class
+- [labs](labs/) - experiments
+- [samples](samples/) - code samples
+- [ideas](ideas/README.md) - ideas from the sessions
+
+## App
+
+```bash
+make up
+```
+
+Web on http://localhost:3000, API on http://localhost:8000. `make help` lists the rest.
+
+- [Deploy](docs/deploy.md)
+- [Monitoring and analytics](docs/monitoring-and-analytics.md)

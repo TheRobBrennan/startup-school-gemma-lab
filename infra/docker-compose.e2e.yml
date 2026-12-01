@@ -1,0 +1,18 @@
+# The Playwright runner, used by `make e2e` and `make screenshots` under its own project name
+services:
+  api:
+    ports: !reset []
+  web:
+    ports: !reset []
+  e2e:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile.e2e
+    depends_on:
+      - web
+    environment:
+      CI: "true"
+      PLAYWRIGHT_HOST_RULES: MAP localhost:3000 web:3000
+    volumes:
+      - ../apps/web:/app
+      - /app/node_modules
