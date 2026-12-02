@@ -1,4 +1,4 @@
-# Lab: Ollama, LM Studio, and Unsloth Studio
+# Lab: Ollama and LM Studio
 
 The same four prompts through the same Gemma 4 models in each local runtime, on a 64 GB MacBook Pro.
 
@@ -12,7 +12,7 @@ python3 -I labs/03-runtime-comparison/bench.py lmstudio http://localhost:1234/v1
 ## Setup
 - Ollama 0.40.19: `gemma4:e4b` (llama.cpp runner) and `gemma4:26b` (MLX runner)
 - LM Studio 0.4.28: `lmstudio-community` MLX 4-bit builds of E4B (6.86 GB) and 26B A4B (15.64 GB), loaded with `lms load`, served with `lms server start`
-- Unsloth Studio: not installed yet
+- Unsloth Studio: skipped, it needs a large piped installer and Ollama against LM Studio already answered the question
 
 ## Results
 
@@ -34,6 +34,5 @@ python3 -I labs/03-runtime-comparison/bench.py lmstudio http://localhost:1234/v1
 - Ollama's e4b and 26b use different runners, and the LM Studio builds are MLX 4-bit, so quantization is close but not identical.
 - Memory is what each runtime reports, not a measured footprint.
 
-## Still to do
-- Unsloth Studio on the same two models
-- Which one is most enjoyable by hand, a judgment from the apps rather than a number
+## Not measured
+Which app is most enjoyable by hand is a personal call, not a number.

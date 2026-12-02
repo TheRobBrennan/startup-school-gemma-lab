@@ -45,4 +45,4 @@ Prompts: p1 explain mixture-of-experts, p2 Python top-n words, p3 hockey points 
 - Reported memory dropped for e4b (1.8 GB against 3.9 GB), which again points at memory mapping, so do not read it as a footprint.
 
 ## Next
-- Ollama against LM Studio and Unsloth Studio
+- Ollama against LM Studio, done in [lab 03](../03-runtime-comparison/README.md), Unsloth Studio skipped
