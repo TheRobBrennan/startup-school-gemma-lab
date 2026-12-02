@@ -7,10 +7,10 @@ CROP=990:549:45:559 labs/02-hockey-frames/run.sh <video> "34 35 36"            #
 labs/02-hockey-frames/run.sh <video> "34 35 36" gemma4:12b                     # one model
 ```
 
-Needs Ollama, `ffmpeg`, and `jq`. `CROP=w:h:x:y` crops each frame first. Frames land in `frames/`, which is gitignored. Only the text answers are committed.
+Needs Ollama, `ffmpeg`, and `jq`. `CROP=w:h:x:y` crops each frame first. Frames land in `frames/`, which is gitignored. The answers are committed.
 
 ## Footage
-The test clip is an NHL broadcast clip (Ottawa at Carolina, first period) shown inside a Hockey Analytics promo video. The footage belongs to its owners, so no frames or video are in this repo.
+The test clip is an NHL broadcast clip (Ottawa at Carolina, first period) shown inside a Hockey Analytics promo video. The footage belongs to its owners. The three analyzed stills are included in [the class summary page](../../docs/class-1-summary/) for commentary, and the video is not in this repo. Frames this script extracts stay out of git.
 
 ## Single frames, not video
 Ollama takes images, not video, so this lab asks about one still at a time. A real video test means choosing frames, as this script does, or a runtime with native video input.
