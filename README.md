@@ -6,6 +6,7 @@ Working space for Google's Startup School: Gemma & Open Models, December 1 to 10
 - [labs](labs/) - experiments
 - [samples](samples/) - code samples
 - [ideas](ideas/README.md) - ideas from the sessions
+- [Class 1 summary](docs/class-1-summary/index.html) - one page recap with the lab results and analyzed frames, open the file in a browser
 
 `npm run repo` opens this repository in the browser.
 

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gemma Day One</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one printable-feeling page. Title band, three columns (learned / ideas / labs), a speed chart, a verdict strip. */
+:root {
+  --bg: #eef2f5;
+  --panel: #ffffff;
+  --ink: #0f1a24;
+  --muted: #566573;
+  --rule: #d3dce4;
+  --accent: #0a6c80;
+  --accent-soft: #d8eef2;
+  --signal: #c2410c;
+  --bar-a: #9fb3c1;
+  --bar-b: #0a6c80;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c141b; --panel: #142029; --ink: #e8eff4; --muted: #9db0be; --rule: #26394a;
+    --accent: #52c1d6; --accent-soft: #123845; --signal: #fb923c; --bar-a: #4b6273; --bar-b: #52c1d6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c141b; --panel: #142029; --ink: #e8eff4; --muted: #9db0be; --rule: #26394a;
+  --accent: #52c1d6; --accent-soft: #123845; --signal: #fb923c; --bar-a: #4b6273; --bar-b: #52c1d6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+header { display: grid; gap: 6px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { font-family: var(--display); font-size: clamp(34px, 6vw, 60px); line-height: 1.02; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); margin: 0; font-size: 16px; }
+.cols { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+section { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px; min-width: 0; }
+h2 { font-family: var(--display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; color: var(--accent); }
+ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+li { padding-left: 14px; position: relative; }
+li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 2px; background: var(--accent); }
+li b { font-weight: 600; }
+.sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+@media (max-width: 420px) { .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.size { border: 1px solid var(--rule); border-radius: 4px; padding: 8px; display: grid; gap: 2px; }
+.size strong { font-family: var(--display); font-size: 18px; line-height: 1.1; }
+.size span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.size.hot { background: var(--accent-soft); border-color: var(--accent); }
+.lab { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--rule); }
+.lab:first-of-type { border-top: 0; padding-top: 0; }
+.lab h3 { margin: 0; font-family: var(--display); font-size: 16px; }
+.lab p { margin: 0; color: var(--muted); font-size: 14px; }
+.lab .num { font-family: var(--display); font-weight: 700; color: var(--signal); }
+.chart { display: grid; gap: 10px; }
+.chart h3 { margin: 0; font-family: var(--display); font-size: 16px; }
+.row { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 13px; }
+.track { height: 16px; background: var(--bg); border-radius: 2px; overflow: hidden; }
+.bar { height: 100%; }
+.val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.verdict { background: var(--ink); color: var(--bg); border-radius: 6px; padding: 20px 22px; display: grid; gap: 6px; }
+.verdict h2 { color: var(--accent-soft); margin: 0; }
+.verdict p { margin: 0; font-family: var(--display); font-size: clamp(20px, 3vw, 28px); line-height: 1.2; text-wrap: balance; }
+.verdict small { color: var(--rule); font-size: 13px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .verdict { background: var(--panel); color: var(--ink); border: 1px solid var(--rule); } :root:not([data-theme="light"]) .verdict h2 { color: var(--accent); } :root:not([data-theme="light"]) .verdict small { color: var(--muted); } }
+:root[data-theme="dark"] .verdict { background: var(--panel); color: var(--ink); border: 1px solid var(--rule); }
+:root[data-theme="dark"] .verdict h2 { color: var(--accent); }
+:root[data-theme="dark"] .verdict small { color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: var(--muted); }
+a { color: var(--accent); }
+
+.details { display: grid; gap: 14px; }
+.details h3 { font-family: var(--display); font-size: 18px; margin: 10px 0 0; }
+.note { color: var(--muted); margin: 0; font-size: 14px; max-width: 80ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.frame { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+@media (max-width: 860px) { .frame { grid-template-columns: minmax(0, 1fr); } }
+.frame figure { margin: 0; min-width: 0; }
+.frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.frame .ph { display: none; padding: 16px; border: 1px dashed var(--rule); border-radius: 4px; color: var(--muted); font-size: 13px; }
+.frame figure.missing img { display: none; }
+.frame figure.missing .ph { display: block; }
+.frame .body { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.frame h3 { margin: 0; }
+.truth { margin: 0; font-size: 14px; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .answers { grid-template-columns: minmax(0, 1fr); } }
+.ans { border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; min-width: 0; }
+.ans h4 { margin: 0 0 4px; font-family: var(--display); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.ans pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Google Startup School: Gemma &amp; Open Models · Class 1 · Dec 1, 2026</div>
+    <h1>Private AI runs on this laptop</h1>
+    <p class="lede">Gemma 4 open weights, tried hands-on the same afternoon: which model, which runtime, and what a local model can read from a hockey broadcast.</p>
+  </header>
+
+  <div class="cols">
+    <section>
+      <h2>What we learned</h2>
+      <div class="sizes" aria-label="Gemma 4 sizes">
+        <div class="size"><strong>E4B</strong><span>compact, any laptop</span></div>
+        <div class="size"><strong>12B</strong><span>dense, beefy laptop</span></div>
+        <div class="size hot"><strong>26B</strong><span>MoE, 4B active</span></div>
+        <div class="size"><strong>31B</strong><span>dense, top tier</span></div>
+      </div>
+      <ul>
+        <li><b>Why open weights:</b> data privacy, owning the weights, low latency, and edge or offline use.</li>
+        <li><b>The 26B is a mixture of experts.</b> About 4B of its 26B parameters work on each token, and some experts can sit in RAM instead of the GPU.</li>
+        <li><b>Licensing is permissive.</b> Gemma 4 can power a commercial app at no added license cost. Check each variant's terms.</li>
+        <li><b>No local hardware?</b> Google AI Studio, Colab, and gemma.ai run it in the browser.</li>
+        <li><b>Private RAG:</b> embed the question, search a local vector database. Better than fine-tuning when the data keeps changing.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ideas worth keeping</h2>
+      <ul>
+        <li><b>Medical image models</b> for small health-care groups, using MedGemma.</li>
+        <li><b>Hockey video analysis</b> from a local model, with footage rights respected.</li>
+        <li><b>Offline translator</b> for an endangered language, studied through regional Gemma models such as SEA-LION, GAIA, BgGPT, and Typhoon.</li>
+        <li><b>A local vector database</b> of guidelines that models can search without sending anything out.</li>
+        <li><b>Browser voice assistant</b> with a reported response time under one second.</li>
+        <li><b>Check answers with Gemini</b> as a second opinion.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Labs we ran</h2>
+      <div class="lab">
+        <h3>Model comparison</h3>
+        <p>Same four prompts on E4B, 12B, 26B. The 26B ran as fast as the 4B model, <span class="num">26 to 36 tok/s</span>, and 2.5 times faster than the dense 12B. All three solved the arithmetic.</p>
+      </div>
+      <div class="lab">
+        <h3>Hockey frames</h3>
+        <p>Three broadcast frames. Both models read score, period, and clock perfectly, <span class="num">12 of 12</span>. Only the 26B got the zone, 3 of 3 against 0 of 3. Player counts were weak.</p>
+      </div>
+      <div class="lab">
+        <h3>Thinking off</h3>
+        <p>The 26B went from up to 8 minutes per frame to about <span class="num">1 second</span>, but both models then invented player counts.</p>
+      </div>
+      <div class="lab">
+        <h3>Ollama vs LM Studio</h3>
+        <p>LM Studio decoded <span class="num">15 to 23%</span> faster on the same models.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="chart" aria-label="Decode speed by runtime">
+    <h3>Decode speed, tokens per second</h3>
+    <div class="row"><span>E4B, Ollama</span><div class="track"><div class="bar" style="width:55.2%;background:var(--bar-a)"></div></div><span class="val">33.1</span></div>
+    <div class="row"><span>E4B, LM Studio</span><div class="track"><div class="bar" style="width:67.8%;background:var(--bar-b)"></div></div><span class="val">40.7</span></div>
+    <div class="row"><span>26B, Ollama</span><div class="track"><div class="bar" style="width:74%;background:var(--bar-a)"></div></div><span class="val">44.4</span></div>
+    <div class="row"><span>26B, LM Studio</span><div class="track"><div class="bar" style="width:84.8%;background:var(--bar-b)"></div></div><span class="val">50.9</span></div>
+    <div class="legend"><span><i style="background:var(--bar-a)"></i>Ollama</span><span><i style="background:var(--bar-b)"></i>LM Studio, MLX 4-bit</span><span>Four prompts, answers capped at 300 tokens, 64 GB MacBook Pro</span></div>
+  </section>
+
+  <div class="verdict">
+    <h2>Verdict so far</h2>
+    <p>Gemma 4 26B in LM Studio: the best reader of a broadcast frame and the fastest combination we measured.</p>
+    <small>One run each, graded by eye. Player counting needs thinking on. Unsloth Studio is still to try.</small>
+  </div>
+
+
+  <section class="details" id="labs">
+    <h2>Lab details</h2>
+    <h3>Model comparison, Ollama 0.40.19</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Thinking on, tok/s</th><th>Thinking off, tok/s</th><th>Generated tokens on, 4 prompts</th><th>Generated tokens off</th></tr></thead>
+      <tbody>
+        <tr><td>gemma4:e4b</td><td>25 to 26.5</td><td>30 to 42</td><td>274, 1653, 635, 850</td><td>110, 1270, 299, 286</td></tr>
+        <tr><td>gemma4:12b</td><td>9.4 to 10.6</td><td>not run</td><td>741, 1291, 346, 948</td><td>not run</td></tr>
+        <tr><td>gemma4:26b</td><td>26 to 36</td><td>38 to 48</td><td>664, 1759, 441, 913</td><td>86, 709, 236, 200</td></tr>
+      </tbody></table></div>
+    <p class="note">The 26B is a mixture of experts, so it reads about 4B parameters per token and runs as fast as the 4B model. The dense 12B reads all 12B. All three answered the hockey points question correctly, 8 points.</p>
+
+    <h3>Runtime comparison, answers capped at 300 tokens</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Runtime</th><th>First token</th><th>Tokens per second</th></tr></thead>
+      <tbody>
+        <tr><td>e4b</td><td>Ollama</td><td>0.21 s</td><td>33.1</td></tr>
+        <tr><td>e4b</td><td>LM Studio, MLX 4-bit</td><td>0.29 s</td><td>40.7</td></tr>
+        <tr><td>26B</td><td>Ollama</td><td>0.44 s</td><td>44.4</td></tr>
+        <tr><td>26B</td><td>LM Studio, MLX 4-bit</td><td>0.38 s</td><td>50.9</td></tr>
+      </tbody></table></div>
+    <p class="note">One run per prompt, and other work was using the machine at times, so gaps under 10% are noise.</p>
+
+    <h3>Hockey frames, what each model said</h3>
+    <p class="note">Three stills from an NHL clip, cropped to the broadcast. Ground truth is my own read of each frame. Both models read the score bug perfectly. Only the 26B got the zone with thinking off, and player counts were weak everywhere.</p>
+    <article class="frame">
+  <figure><img src="frames/frame-34s.jpg" alt="Broadcast frame at 34 seconds" onerror="this.parentNode.classList.add('missing')"><div class="ph">Broadcast frame at 34s is missing.</div></figure>
+  <div class="body"><h3>Frame at 34s</h3><p class="truth"><b>What is on screen:</b> 0-0, 1st, 19:42. Carolina attacking, so offensive zone. Ottawa: goalie and 2 skaters in view. Carolina: 1 skater.</p><div class="answers"><div class="ans"><h4>e4b, thinking on</h4><pre>Teams: OTT and CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: Center Ice
+Skaters: 3, 2, 1
+Confidence: medium</pre></div><div class="ans"><h4>26B, thinking on</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: Offensive
+Skaters: OTT: 2 skaters, 1 goalie; CAR: 1 skater, 0 goalies
+Confidence: high</pre></div><div class="ans"><h4>e4b, thinking off</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: Center
+Skaters: 4-4, 2
+Confidence: medium</pre></div><div class="ans"><h4>26B, thinking off</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:42
+Zone: offensive
+Skaters: 4-4 (1 goalie)
+Confidence: high</pre></div></div></div>
+</article><article class="frame">
+  <figure><img src="frames/frame-35s.jpg" alt="Broadcast frame at 35 seconds" onerror="this.parentNode.classList.add('missing')"><div class="ph">Broadcast frame at 35s is missing.</div></figure>
+  <div class="body"><h3>Frame at 35s</h3><p class="truth"><b>What is on screen:</b> 0-0, 1st, 19:41. Carolina attacking. Ottawa: goalie and 2 skaters. Carolina: 1 skater.</p><div class="answers"><div class="ans"><h4>e4b, thinking on</h4><pre>Teams: OTT vs CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:41
+Zone: Center Ice
+Skaters: 3 per team, goalies counted separately
+Confidence: medium</pre></div><div class="ans"><h4>26B, thinking on</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:41
+Zone: Offensive
+Skaters: OTT 0G, 1S; CAR 1G, 2S
+Confidence: high</pre></div><div class="ans"><h4>e4b, thinking off</h4><pre>Teams: O vs CAR
+Score: 0-0
+Period: 1st
+Clock: 19:41
+Zone: neutral
+Skaters: 5 vs 5
+Confidence: high</pre></div><div class="ans"><h4>26B, thinking off</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:41
+Zone: Offensive zone
+Skaters: OTT: 1 goalie, 4 skaters; CAR: 1 goalie, 4 skaters
+Confidence: high</pre></div></div></div>
+</article><article class="frame">
+  <figure><img src="frames/frame-36s.jpg" alt="Broadcast frame at 36 seconds" onerror="this.parentNode.classList.add('missing')"><div class="ph">Broadcast frame at 36s is missing.</div></figure>
+  <div class="body"><h3>Frame at 36s</h3><p class="truth"><b>What is on screen:</b> 0-0, 1st, 19:40. Carolina attacking. Ottawa: goalie and 3 skaters. Carolina: 2 skaters.</p><div class="answers"><div class="ans"><h4>e4b, thinking on</h4><pre>Teams: OTT and CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:40
+Zone: Center
+Skaters: 3, 2, 0
+Confidence: medium</pre></div><div class="ans"><h4>26B, thinking on</h4><pre>Teams: OTT, CAR
+Score: 0-0
+Period: 1ST
+Clock: 19:40
+Zone: offensive
+Skaters: OTT: 3, CAR: 2, Goalies: 1
+Confidence: high</pre></div><div class="ans"><h4>e4b, thinking off</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:40
+Zone: offensive
+Skaters: 8, 4, 2
+Confidence: high</pre></div><div class="ans"><h4>26B, thinking off</h4><pre>Teams: OTT-CAR
+Score: 0-0
+Period: 1st
+Clock: 19:40
+Zone: Offensive
+Skaters: OTT: 4 (1 goalie), CAR: 5
+Confidence: high</pre></div></div></div>
+</article>
+  </section>
+
+  <footer>
+    <span>Next: Class 2, Dec 3, hybrid model routing and tokenomics. Class 3, Dec 8, fine-tuning. Class 4, Dec 10, inference engines and agents.</span>
+    <span>Lab code and results: github.com/TheRobBrennan/startup-school-gemma-lab</span>
+  </footer>
+</div>
+</body>
+</html>
